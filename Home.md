@@ -36,6 +36,34 @@ Finally the event results can be
 transformed to a XML document (structurally close to
 [QuakeML](https://quake.ethz.ch/quakeml)) and uploaded to the connected SeisHub server.
 
+## Screenshots
+Clicking 'Overview' plots the Z trace of every stream.
+[![https://raw.github.com/megies/misc/master/images/obspyck_overview.png](https://raw.github.com/megies/misc/master/images/obspyck_overview.png)](https://raw.github.com/megies/misc/master/images/obspyck_overview.png)
+
+After zooming in using the mouse wheel (shift + mouse wheel to zoom amplitude) picks can be set using the mouse buttons (or at the mouse position with user-defined keys).
+[![https://raw.github.com/megies/misc/master/images/obspyck_picking.png](https://raw.github.com/megies/misc/master/images/obspyck_picking.png)](https://raw.github.com/megies/misc/master/images/obspyck_picking.png)
+
+After setting all picks the external location algorithm can be run e.g. by clicking 'do NLLoc'. The event location and information on residuals and magnitudes are displayed in an interactively zoomable map.
+[![https://raw.github.com/megies/misc/master/images/obspyck_map.png](https://raw.github.com/megies/misc/master/images/obspyck_map.png)](https://raw.github.com/megies/misc/master/images/obspyck_map.png)
+
+After locating, the synthetic picks from the residuals are shown in the stream view. This enables convenient refining of picks.
+[![https://raw.github.com/megies/misc/master/images/obspyck_refine.png](https://raw.github.com/megies/misc/master/images/obspyck_refine.png)](https://raw.github.com/megies/misc/master/images/obspyck_refine.png)
+
+Waveform data can also be visualized in form of spectrograms.
+[![https://raw.github.com/megies/misc/master/images/obspyck_spectrogram.png](https://raw.github.com/megies/misc/master/images/obspyck_spectrogram.png)](https://raw.github.com/megies/misc/master/images/obspyck_spectrogram.png)
+
+Focal mechanisms determined by FocMec can be visualized indicating alternative solutions.
+[![https://raw.github.com/megies/misc/master/images/obspyck_focmec.png](https://raw.github.com/megies/misc/master/images/obspyck_focmec.png)](https://raw.github.com/megies/misc/master/images/obspyck_focmec.png)
+
+A Wadati diagram can be plotted to estimate local Vp/Vs ratios.
+[![https://raw.github.com/megies/misc/master/images/obspyck_wadati.png](https://raw.github.com/megies/misc/master/images/obspyck_wadati.png)](https://raw.github.com/megies/misc/master/images/obspyck_wadati.png)
+
+At the moment ObsPyck is tested on Linux and Mac.
+[![https://raw.github.com/megies/misc/master/images/obspyck_startup.png](https://raw.github.com/megies/misc/master/images/obspyck_startup.png)](https://raw.github.com/megies/misc/master/images/obspyck_startup.png)
+
+The debugging mode allows access to all internal variables and data.
+[![https://raw.github.com/megies/misc/master/images/obspyck_debug.png](https://raw.github.com/megies/misc/master/images/obspyck_debug.png)](https://raw.github.com/megies/misc/master/images/obspyck_debug.png)
+
 ## Dependencies
 #### Necessary
  * [Python](http://www.python.org/) (>= 2.5)
