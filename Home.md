@@ -89,9 +89,3 @@ files)
         [focmec](http://www.iris.edu/pub/programs/focmec/),
         [NonLinLoc](http://alomax.free.fr/nlloc/soft5.00/NonLinLoc_main.html#Getting_Started_-_Download_the_NonLinLoc))
  -   [pyproj](http://pypi.python.org/pypi/pyproj) (coordinate system conversion)
-
-
- 
-
-For further information or questions write to
-[[obspy-users] mailing list](mailto:users@obspy.org) or open an [issue](https://github.com/megies/obspyck/issues).
