@@ -67,23 +67,12 @@ The debugging mode allows access to all internal variables and data.
 ## Dependencies
 #### Necessary
  * [Python](http://www.python.org/) (>= 2.5)
- * [ObsPy](https://github.com/obspy/obspy) (revision >= 1800)
-   * obspy.core
-   * obspy.seishub or obspy.arclink or obspy.fissures (or a waveform plugin for local
-files)
+ * [ObsPy](https://github.com/obspy/obspy) (>= 0.8.3)
  * [matplotlib](http://matplotlib.sourceforge.net/) (>= 0.98.1)
  * [Qt](http://qt.nokia.com/) and
    [PyQt](http://www.riverbankcomputing.co.uk/software/pyqt/intro) (both >= 4.4)
 
 #### Recommended
- - ObsPy
-   - obspy.signal (magnitude estimation, filtering of seismograms)
-   - obspy.seishub (fetching data, uploading event data)
-   - obspy.arclink (fetching data)
-   - obspy.fissures (fetching data)
-   - obspy.imaging (plotting spectrograms, visualizing focal
-        mechanisms)
- -   [lxml](http://codespeak.net/lxml/) (reading/writing xml files)
  -   external programs (binaries, model data, ..., e.g. for
         [hyp2000](http://earthquake.usgs.gov/research/software/#HYPOINVERSE),
         [focmec](http://www.iris.edu/pub/programs/focmec/),
