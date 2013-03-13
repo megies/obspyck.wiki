@@ -36,6 +36,9 @@ Finally the event results can be
 transformed to a XML document (structurally close to
 [QuakeML](https://quake.ethz.ch/quakeml)) and uploaded to the connected SeisHub server.
 
+## Installation
+Simply download the complete repository and run obspyck.py.
+
 ## Screenshots
 Clicking 'Overview' plots the Z trace of every stream.
 [![https://raw.github.com/megies/misc/master/images/obspyck_overview.png](https://raw.github.com/megies/misc/master/images/obspyck_overview.png)](https://raw.github.com/megies/misc/master/images/obspyck_overview.png)
