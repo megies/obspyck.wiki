@@ -1,3 +1,5 @@
+# Warning: Unfortunately, the wiki might not be up to date..
+
 ## Description
 ObsPyck is a GUI application that is intended to
 cover the tasks in a standard analysis workflow for seismic events
@@ -70,7 +72,7 @@ The debugging mode allows access to all internal variables and data.
 ## Dependencies
 #### Necessary
  * [Python](http://www.python.org/) (>= 2.5)
- * [ObsPy](https://github.com/obspy/obspy) (>= 0.8.3)
+ * [ObsPy](https://github.com/obspy/obspy) (>= 0.8.3; < 1.0.0)
  * [matplotlib](http://matplotlib.sourceforge.net/) (>= 0.98.1)
  * [Qt](http://qt.nokia.com/) and
    [PyQt](http://www.riverbankcomputing.co.uk/software/pyqt/intro) (both >= 4.4)
