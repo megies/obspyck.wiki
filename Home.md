@@ -57,7 +57,7 @@ $ git clone https://github.com/megies/obspyck.git /path/to/my/obspyck
 $ pip install /path/to/my/obspyck  # optionally add option '-e' for a linked installation, being able to update by simply pulling in new commits the git checkout
 ```
 
-Note: As of March 20th 2017, current master of obspyck needs a current obspy master, see #40.
+**Note:** As of March 20th 2017, current master of obspyck needs a current obspy master, see megies/obspyck#40.
 
 In the future (when obspy 1.1.0 is out), there will be conda packages for an even easier installation, see https://github.com/conda-forge/obspyck-feedstock and https://anaconda.org/conda-forge/obspyck.
 
