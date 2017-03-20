@@ -39,7 +39,27 @@ transformed to a XML document (structurally close to
 [QuakeML](https://quake.ethz.ch/quakeml)) and uploaded to the connected SeisHub server.
 
 ## Installation
+Installation of [stable versions from pypi](https://pypi.python.org/pypi/obspyck) is done with:
+```bash
+$ pip install obspyck
+```
+
+To install a current master version of obspyck, clone the repository and install using pip..
+```bash
+$ git clone https://github.com/megies/obspyck.git /path/to/my/obspyck
+$ pip install /path/to/my/obspyck  # optionally add option '-e' for a linked installation, being able to update by simply pulling in new commits the git checkout
+```
+
+.. or install from a zipball, using e.g. [this link for current `master`]():
 Simply download the complete repository and run obspyck.py.
+```bash
+$ git clone https://github.com/megies/obspyck.git /path/to/my/obspyck
+$ pip install /path/to/my/obspyck  # optionally add option '-e' for a linked installation, being able to update by simply pulling in new commits the git checkout
+```
+
+Note: As of March 20th 2017, current master of obspyck needs a current obspy master, see #40.
+
+In the future (when obspy 1.1.0 is out), there will be conda packages for an even easier installation, see https://github.com/conda-forge/obspyck-feedstock and https://anaconda.org/conda-forge/obspyck.
 
 ## Screenshots
 Clicking 'Overview' plots the Z trace of every stream.
