@@ -57,9 +57,37 @@ $ git clone https://github.com/megies/obspyck.git /path/to/my/obspyck
 $ pip install /path/to/my/obspyck  # optionally add option '-e' for a linked installation, being able to update by simply pulling in new commits the git checkout
 ```
 
-**Note:** As of March 20th 2017, current master of obspyck needs a current obspy master, see https://github.com/megies/obspyck/issues/40.
+Once Obspyck is installed, edit the file setup.py and comment out the following line: 
+> obspy>=1.1.0
+
+**Note:** As of March 20th 2017, current master of obspyck needs a current obspy master, see https://github.com/megies/obspyck/issues/40. See https://github.com/obspy/obspy/wiki/Developer-Installation for full details on installing the development version of obspy.
 
 In the future (when obspy 1.1.0 is out), there will be conda packages for an even easier installation, see https://github.com/conda-forge/obspyck-feedstock and https://anaconda.org/conda-forge/obspyck.
+
+Obspyck also needs pyqt4 to be installed. This can be done with Anaconda (existing packages may need to be downgraded - this is okay - accept and continue):
+```bash
+$ conda install pyqt=4 
+```
+
+## Running obspyck
+Make sure that you are ‘inside’ your Anaconda Obspy development environment.
+``` bash
+$ obspyck [waveform files] [dataless SEED file] –t [time start] –d [time length of window] –config [config file]
+```
+
+Notes:
+* `obspyck -h` displays usage details
+* Waveform files are a space-delimited set of filenames and paths. These files can be any Obspy-readable format – e.g. SAC, miniSEED, GCF. Can also be a single multiplexed miniSEED file.
+* A single dataless SEED volume file containing metadata for all stations to be analysed needs to be provided so station locations can be determined (and instrument response correction, if required).
+* Time start in the typical obspy UTCDateTime object format: yyyy-mm-ddThh:mm:ss
+* -d in seconds (optional). Default is defined in the config file.
+* Config file: path and filename. Example is given in the Obspyck installation directory Obspyck/Obspyck/example.cfg
+
+## Integrating with Hypoinverse (hypo2000)
+* Need to make a directory for location of Obspyck plugins (e.g. Hypoinverse, Nonlinloc, Focmec) - directory name is defined in the .cfg file – ‘pluginpath’
+* In the plug-in directory, you need the following: crustal velocity model (e.g. .crh); HypoInverse control file (e.g. .inp); hypoInverse binary executable file (see below)
+* Binary executable: source code available from ftp://ehzftp.wr.usgs.gov/klein/hyp1.40/; pre-compiled Linux version from http://faldersons.net/Software/Hypoinverse/Hypoinverse.html; Linux binary should be named “hyp2000__Linux__64bit” for Linux 64-bit or “hyp2000__Darwin__64bit” for Mac OSX
+* Hypoinverse working files are stored in temp directory determined by Python (normally /var/)
 
 ## Screenshots
 Clicking 'Overview' plots the Z trace of every stream.
