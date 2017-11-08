@@ -1,5 +1,3 @@
-# Warning: Unfortunately, the wiki might not be up to date..
-
 ## Description
 ObsPyck is a GUI application that is intended to
 cover the tasks in a standard analysis workflow for seismic events
@@ -8,88 +6,90 @@ ObsPyck heavily relies on several ObsPy modules.
 
 #### Data Retrieval
 ObsPyck can connect to different servers
-(via [obspy.seishub](http://docs.obspy.org/packages/obspy.seishub.html),
-[obspy.arclink](http://docs.obspy.org/packages/obspy.arclink.html) and
-[obspy.fissures](http://docs.obspy.org/packages/obspy.fissures.html)), automatically fetches waveforms and metadata
+(FDSNWS, ArcLink, Seedlink, SeisHub, local SDS directory tree),
+automatically fetches waveforms and metadata
 (instrument responses, station coordinates) for given time span and
 network/station IDs and shows all fetched data in a fully
 interactive screen. Waveform data can also be visualized in
 form of spectrograms. There is also support for local files
 (all file formats recognized by ObsPy, metadata has to be supplied
-in either Dataless SEED or XSEED).
+in either StationXML or Dataless SEED/XSEED).
 
 #### Data Analysis
 ObsPyck can then be used to set P and S
-wave picks as well as set amplitude maxima/minima for magnitude
+wave picks (or custom defined phases) as well as set amplitude
+maxima/minima for magnitude
 estimation. These pick data can then be used to run various
 external programs (e.g.
 [Hypo Inverse 2000](http://earthquake.usgs.gov/research/software/#HYPOINVERSE),
 [NLLoc](http://alomax.free.fr/nlloc/),
-[FocMec](http://www.iris.edu/software/downloads/processing/)) that are addressed via system calls. Local magnitudes are
+[FocMec](http://www.iris.edu/software/downloads/processing/)) that are addressed via system calls.
+Local magnitudes are
 calculated using ObsPy (including instrument corrections with
 fetched response information). The resulting event location and
 additional information is displayed together with station
-magnitudes and locations and in an interactive map. It is
-also possible to fetch and visualize event data for all events that
-are already present in the [SeisHub](https://github.com/barsch/seishub.core) database (see also [SeishubExplorer](https://github.com/krischer/SeishubExplorer)).
+magnitudes and locations and in an interactive map.
 
 #### Upload of Results
 Finally the event results can be
 transformed to a XML document (structurally close to
-[QuakeML](https://quake.ethz.ch/quakeml)) and uploaded to the connected SeisHub server.
+[QuakeML](https://quake.ethz.ch/quakeml)) and uploaded if connected to a SeisHub or [Jane](https://github.com/krischer/jane/) server.
 
 ## Installation
-Installation of [stable versions from pypi](https://pypi.python.org/pypi/obspyck) is done with:
+Recommended installation on Linux and OSX is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
+
 ```bash
-$ pip install obspyck
+$ conda config --add channels conda-forge
+$ conda create -n obspyck python=2.7 obspyck
+Fetching package metadata .............
+Solving package specifications: .
+
+Package plan for installation in environment /home/megies/anaconda/envs/obspyck_tmp:
+
+The following NEW packages will be INSTALLED:
+
+    asn1crypto:         0.22.0-py27_0      conda-forge
+    backports_abc:      0.5-py27_0         conda-forge
+    ca-certificates:    2017.7.27.1-0      conda-forge
+[...]
+    numpy:              1.13.1-py27_0                 
+    obspy:              1.1.0-py27_1       conda-forge
+    obspyck:            0.5.0-py27_0       conda-forge
+[...]
+
+Proceed ([y]/n)? y
+
+#
+# To activate this environment, use:
+# > source activate obspyck
+#
+# To deactivate an active environment, use:
+# > source deactivate
+#
 ```
 
-To install a current master version of obspyck, clone the repository and install using pip..
+Then to run obspyck, simply activate that environment and run `obspyck`:
+
 ```bash
-$ git clone https://github.com/megies/obspyck.git /path/to/my/obspyck
-$ pip install /path/to/my/obspyck  # optionally add option '-e' for a linked installation, being able to update by simply pulling in new commits the git checkout
+$ source activate obspyck
+(obspyck) $ obspyck -h
 ```
 
-.. or install from a zipball, using e.g. [this link for current `master`]():
-Simply download the complete repository and run obspyck.py.
-```bash
-$ git clone https://github.com/megies/obspyck.git /path/to/my/obspyck
-$ pip install /path/to/my/obspyck  # optionally add option '-e' for a linked installation, being able to update by simply pulling in new commits the git checkout
-```
-
-Once Obspyck is installed, edit the file setup.py and comment out the following line: 
-> obspy>=1.1.0
-
-**Note:** As of March 20th 2017, current master of obspyck needs a current obspy master, see https://github.com/megies/obspyck/issues/40. See https://github.com/obspy/obspy/wiki/Developer-Installation for full details on installing the development version of obspy.
-
-In the future (when obspy 1.1.0 is out), there will be conda packages for an even easier installation, see https://github.com/conda-forge/obspyck-feedstock and https://anaconda.org/conda-forge/obspyck.
-
-Obspyck also needs pyqt4 to be installed. This can be done with Anaconda (existing packages may need to be downgraded - this is okay - accept and continue):
-```bash
-$ conda install pyqt=4 
-```
-
-## Running obspyck
-Make sure that you are ‘inside’ your Anaconda Obspy development environment.
-``` bash
-$ obspyck [waveform files] [dataless SEED file] –t [time start] –d [time length of window] –config [config file]
-```
-
-Notes:
-* `obspyck -h` displays usage details
-* Waveform files are a space-delimited set of filenames and paths. These files can be any Obspy-readable format – e.g. SAC, miniSEED, GCF. Can also be a single multiplexed miniSEED file.
-* A single dataless SEED volume file containing metadata for all stations to be analysed needs to be provided so station locations can be determined (and instrument response correction, if required).
-* Time start in the typical obspy UTCDateTime object format: yyyy-mm-ddThh:mm:ss
-* -d in seconds (optional). Default is defined in the config file.
-* Config file: path and filename. Example is given in the Obspyck installation directory Obspyck/Obspyck/example.cfg
+Alternatively, releases are also available on [pypi](https://pypi.python.org/pypi/obspyck) and can be installed using `pip`.
 
 ## Integrating with Hypoinverse (hypo2000)
+
+### Warning: Unfortunately, these instructions might be outdated, see issue tracker for various discussions on how to set up external programs: https://github.com/megies/obspyck/issues?q=is%3Aissue
+
 * Need to make a directory for location of Obspyck plugins (e.g. Hypoinverse, Nonlinloc, Focmec) - directory name is defined in the .cfg file – ‘pluginpath’
 * In the plug-in directory, you need the following: crustal velocity model (e.g. .crh); HypoInverse control file (e.g. .inp); hypoInverse binary executable file (see below)
 * Binary executable: source code available from ftp://ehzftp.wr.usgs.gov/klein/hyp1.40/; pre-compiled Linux version from http://faldersons.net/Software/Hypoinverse/Hypoinverse.html; Linux binary should be named “hyp2000__Linux__64bit” for Linux 64-bit or “hyp2000__Darwin__64bit” for Mac OSX
 * Hypoinverse working files are stored in temp directory determined by Python (normally /var/)
 
 ## Screenshots
+
+### Warning: Unfortunately, screenshots might be outdated..
+
 Clicking 'Overview' plots the Z trace of every stream.
 [![https://raw.github.com/megies/misc/master/images/obspyck_overview.png](https://raw.github.com/megies/misc/master/images/obspyck_overview.png)](https://raw.github.com/megies/misc/master/images/obspyck_overview.png)
 
@@ -119,11 +119,11 @@ The debugging mode allows access to all internal variables and data.
 
 ## Dependencies
 #### Necessary
- * [Python](http://www.python.org/) (>= 2.5)
- * [ObsPy](https://github.com/obspy/obspy) (>= 0.8.3; < 1.0.0)
- * [matplotlib](http://matplotlib.sourceforge.net/) (>= 0.98.1)
+ * [Python](http://www.python.org/) (2.7)
+ * [ObsPy](https://github.com/obspy/obspy) (>= 1.1.0)
+ * [matplotlib](http://matplotlib.sourceforge.net/)
  * [Qt](http://qt.nokia.com/) and
-   [PyQt](http://www.riverbankcomputing.co.uk/software/pyqt/intro) (both >= 4.4)
+   [PyQt](http://www.riverbankcomputing.co.uk/software/pyqt/intro) (both >= 4.4 and < 5)
 
 #### Recommended
  -   external programs (binaries, model data, ..., e.g. for
