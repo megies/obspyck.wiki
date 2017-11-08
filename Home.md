@@ -36,7 +36,7 @@ transformed to a XML document (structurally close to
 [QuakeML](https://quake.ethz.ch/quakeml)) and uploaded if connected to a SeisHub or [Jane](https://github.com/krischer/jane/) server.
 
 ## Installation
-Recommended installation on Linux and OSX is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
+Recommended installation on Linux and OSX is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/) (only needed if you do not have an Anaconda installation already, of course). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
 
 ```bash
 $ conda config --add channels conda-forge
@@ -44,7 +44,7 @@ $ conda create -n obspyck python=2.7 obspyck
 Fetching package metadata .............
 Solving package specifications: .
 
-Package plan for installation in environment /home/megies/anaconda/envs/obspyck_tmp:
+Package plan for installation in environment /home/megies/anaconda/envs/obspyck:
 
 The following NEW packages will be INSTALLED:
 
