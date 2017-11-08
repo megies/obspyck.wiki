@@ -68,18 +68,30 @@ Proceed ([y]/n)? y
 #
 ```
 
-Then to run obspyck, simply activate that environment and run `obspyck`:
+Alternatively, releases are also available on [pypi](https://pypi.python.org/pypi/obspyck) and can be installed using `pip`.
+
+## Running obspyck
+
+To run obspyck, simply activate that environment you created earlier and run `obspyck`:
 
 ```bash
 $ source activate obspyck
-(obspyck) $ obspyck -h
+(obspyck) $ obspyck 
+```
+Make sure that you are ‘inside’ your Anaconda Obspy development environment.
+``` bash
+(obspyck) $ obspyck -t <starttime> [-config <config file>] [-s <station combinations>] [-d <time length of window>] [local waveform files] [local station metadata files (e.g. StationXML)] [...]
 ```
 
-Alternatively, releases are also available on [pypi](https://pypi.python.org/pypi/obspyck) and can be installed using `pip`.
+Notes:
+* `obspyck -h` displays usage details
+* Waveform files are a space-delimited set of filenames and paths. These files can be any Obspy-readable format – e.g. SAC, miniSEED, GCF. Can also be a single multiplexed miniSEED file.
+* Station metadata can be specified as StationXML and/or Dataless SEED files containing metadata for stations to be analysed needs to be provided so station locations can be determined (and instrument response correction, if required). Only needed for local waveform files. When fetching data from servers / data centers, metadata are automatically fetched together with the waveforms.
+* Time start in the typical obspy UTCDateTime object format: yyyy-mm-ddThh:mm:ss
+* -d in seconds (optional). Default is defined in the config file.
+* Config file: path and filename. Example is given in the Obspyck installation directory Obspyck/Obspyck/example.cfg. By default uses `~/.obspyckrc` which gets created from example config if not already present.
 
 ## Integrating with Hypoinverse (hypo2000)
-
-### Warning: Unfortunately, these instructions might be outdated, see issue tracker for various discussions on how to set up external programs: https://github.com/megies/obspyck/issues?q=is%3Aissue
 
 * Need to make a directory for location of Obspyck plugins (e.g. Hypoinverse, Nonlinloc, Focmec) - directory name is defined in the .cfg file – ‘pluginpath’
 * In the plug-in directory, you need the following: crustal velocity model (e.g. .crh); HypoInverse control file (e.g. .inp); hypoInverse binary executable file (see below)
