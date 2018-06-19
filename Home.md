@@ -139,5 +139,5 @@ The debugging mode allows access to all internal variables and data.
  -   external programs (binaries, model data, ..., e.g. for
         [hyp2000](http://earthquake.usgs.gov/research/software/#HYPOINVERSE),
         [focmec](http://www.iris.edu/pub/programs/focmec/),
-        [NonLinLoc](http://alomax.free.fr/nlloc/soft5.00/NonLinLoc_main.html#Getting_Started_-_Download_the_NonLinLoc))
+        [NonLinLoc](http://alomax.free.fr/nlloc/))
  -   [pyproj](http://pypi.python.org/pypi/pyproj) (coordinate system conversion)
