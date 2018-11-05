@@ -68,6 +68,135 @@ Proceed ([y]/n)? y
 
 Alternatively, releases are also available on [pypi](https://pypi.python.org/pypi/obspyck) and can be installed using `pip`.
 
+### Problems with Installation via Anaconda
+
+Sometimes there are broken packages available in anaconda, the following combination of package versions was working at the time of writing (November 2018) for obspyck 0.5.1:
+
+```
+$ conda create -n obspyck_test python=2.7 obspyck=0.5.1 matplotlib=2.0.0 qt=4.8.7 lxml=3.8.0
+Solving environment: done
+
+## Package Plan ##
+
+  environment location: /home/megies/anaconda/envs/obspyck_test
+
+  added / updated specs: 
+    - lxml=3.8.0
+    - matplotlib=2.0.0
+    - obspyck=0.5.1
+    - python=2.7
+    - qt=4.8.7
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    matplotlib-2.0.0           |      np112py27_2         9.2 MB  conda-forge
+    graphite2-1.3.12           |       hfc679d8_1         104 KB  conda-forge
+    lxml-3.8.0                 |           py27_0         3.3 MB  conda-forge
+    ------------------------------------------------------------
+                                           Total:        12.7 MB
+
+The following NEW packages will be INSTALLED:
+
+    asn1crypto:           0.24.0-py27_1003      conda-forge
+    backports_abc:        0.5-py_1              conda-forge
+    blas:                 1.0-mkl                          
+    ca-certificates:      2018.10.15-ha4d7672_0 conda-forge
+    cairo:                1.14.6-4              conda-forge
+    certifi:              2018.10.15-py27_1000  conda-forge
+    cffi:                 1.11.5-py27h5e8e0c9_1 conda-forge
+    chardet:              3.0.4-py27_1003       conda-forge
+    cryptography:         2.3.1-py27hdffb7b8_0  conda-forge
+    cryptography-vectors: 2.3.1-py27_1000       conda-forge
+    cycler:               0.10.0-py_1           conda-forge
+    decorator:            4.3.0-py_0            conda-forge
+    enum34:               1.1.6-py27_1001       conda-forge
+    fontconfig:           2.12.1-4              conda-forge
+    freetype:             2.7-1                 conda-forge
+    funcsigs:             1.0.2-py_2            conda-forge
+    functools32:          3.2.3.2-py_3          conda-forge
+    future:               0.17.0-py27_1000      conda-forge
+    futures:              3.2.0-py27_1000       conda-forge
+    gettext:              0.19.8.1-h5e8e0c9_1   conda-forge
+    glib:                 2.51.4-0              conda-forge
+    graphite2:            1.3.12-hfc679d8_1     conda-forge
+    harfbuzz:             1.4.3-0               conda-forge
+    icu:                  58.2-hfc679d8_0       conda-forge
+    idna:                 2.7-py27_1002         conda-forge
+    intel-openmp:         2019.0-118                       
+    ipaddress:            1.0.22-py_1           conda-forge
+    jpeg:                 9c-h470a237_1         conda-forge
+    libffi:               3.2.1-hfc679d8_5      conda-forge
+    libgcc-ng:            7.2.0-hdf63c60_3      conda-forge
+    libgfortran-ng:       7.2.0-hdf63c60_3      conda-forge
+    libiconv:             1.15-h470a237_3       conda-forge
+    libpng:               1.6.35-ha92aebf_2     conda-forge
+    libstdcxx-ng:         7.2.0-hdf63c60_3      conda-forge
+    libtiff:              4.0.9-he6b73bb_2      conda-forge
+    libxml2:              2.9.8-h422b904_5      conda-forge
+    libxslt:              1.1.32-h88dbc4e_2     conda-forge
+    lxml:                 3.8.0-py27_0          conda-forge
+    matplotlib:           2.0.0-np112py27_2     conda-forge
+    mkl:                  2019.0-118                       
+    mock:                 2.0.0-py27_1000       conda-forge
+    ncurses:              5.9-10                conda-forge
+    numpy:                1.12.1-py27h9378851_1            
+    obspy:                1.1.0-py27h39e3cac_2  conda-forge
+    obspyck:              0.5.1-py27_0          conda-forge
+    openssl:              1.0.2p-h470a237_1     conda-forge
+    pango:                1.40.4-0              conda-forge
+    pbr:                  4.2.0-py_0            conda-forge
+    pcre:                 8.41-hfc679d8_3       conda-forge
+    pip:                  18.1-py27_1000        conda-forge
+    pixman:               0.34.0-h470a237_3     conda-forge
+    pycparser:            2.19-py_0             conda-forge
+    pyopenssl:            18.0.0-py27_1000      conda-forge
+    pyparsing:            2.3.0-py_0            conda-forge
+    pyqt:                 4.11.4-py27_3         conda-forge
+    pysocks:              1.6.8-py27_1002       conda-forge
+    python:               2.7.14-2              conda-forge
+    python-dateutil:      2.7.5-py_0            conda-forge
+    pytz:                 2018.7-py_0           conda-forge
+    qt:                   4.8.7-7               conda-forge
+    readline:             6.2-0                 conda-forge
+    requests:             2.20.0-py27_1000      conda-forge
+    scipy:                1.1.0-py27hc49cb51_0             
+    setuptools:           40.5.0-py27_0         conda-forge
+    singledispatch:       3.4.0.3-py27_1000     conda-forge
+    sip:                  4.18-py27_1           conda-forge
+    six:                  1.11.0-py27_1001      conda-forge
+    sqlalchemy:           1.2.13-py27h470a237_0 conda-forge
+    sqlite:               3.13.0-1              conda-forge
+    subprocess32:         3.5.3-py27h470a237_0  conda-forge
+    tk:                   8.5.19-2              conda-forge
+    tornado:              5.1.1-py27h470a237_0  conda-forge
+    urllib3:              1.23-py27_1001        conda-forge
+    wheel:                0.32.2-py27_0         conda-forge
+    xz:                   5.2.4-h470a237_1      conda-forge
+    zlib:                 1.2.11-h470a237_3     conda-forge
+
+Proceed ([y]/n)? 
+
+
+Downloading and Extracting Packages
+matplotlib-2.0.0     | 9.2 MB    | ####################################################################################### | 100% 
+graphite2-1.3.12     | 104 KB    | ####################################################################################### | 100% 
+lxml-3.8.0           | 3.3 MB    | ####################################################################################### | 100% 
+Preparing transaction: done
+Verifying transaction: done
+Executing transaction: done
+#
+# To activate this environment, use
+#
+#     $ conda activate obspyck_test
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+```
+
 ## Running obspyck
 
 To run obspyck, simply activate that environment you created earlier and run `obspyck`:
