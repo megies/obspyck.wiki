@@ -34,6 +34,18 @@ magnitudes and locations and in an interactive map.
 Finally the event results can be saved locally to a [QuakeML](https://quake.ethz.ch/quakeml) file and also uploaded if connected to a SeisHub or [Jane](https://github.com/krischer/jane/) server.
 
 ## Installation
+
+**Newest version packages are not yet in conda (see [here](https://github.com/conda-forge/obspyck-feedstock/pulls?q=is%3Apr)), so recommended install is using Anaconda (for dependencies) and then pip (for obspyck):**
+
+```bash
+$ conda config --add channels conda-forge
+$ conda create -n obspyck python=2.7 'obspy>=1.1.0' numpy scipy matplotlib requests 'pyqt<5'
+$ conda activate obspyck
+(obspyck)$ pip install obspyck
+```
+
+---
+
 Recommended installation on Linux and OSX is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/) (only needed if you do not have an Anaconda installation already, of course). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
 
 ```bash
