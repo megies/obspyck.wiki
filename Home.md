@@ -90,6 +90,35 @@ Proceed ([y]/n)? y
 
 Alternatively, releases are also available on [pypi](https://pypi.python.org/pypi/obspyck) and can be installed using `pip`.
 
+## Running obspyck
+
+To run obspyck, simply activate that environment you created earlier and run `obspyck`:
+
+```bash
+$ conda activate obspyck
+(obspyck) $ obspyck 
+```
+
+An example with US Transportable Array stations and the 2011 Oklahoma M 5.7 earthquake can be run like this (assuming a recent ObsPy installation which sets up the `~/.obspyckrc` file with the `EXAMPLE` station combination, see [here](https://github.com/megies/obspyck/blob/546938e472104ad9fda0e245504e56d62ac0e3ab/obspyck/example.cfg#L71) and [here](https://github.com/megies/obspyck/blob/546938e472104ad9fda0e245504e56d62ac0e3ab/obspyck/example.cfg#L114)):
+
+``` bash
+(obspyck) $ obspyck -s EXAMPLE -d 300 -o -10 -t 2011-11-06T03:53:10
+```
+
+More generally, command line options at time of writing are:
+
+```bash
+(obspyck) $ obspyck -t <starttime> [-config <config file>] [-s <station combinations>] [-d <time length of window>] [local waveform/station metadata files (e.g. StationXML)]
+```
+
+Notes:
+* `obspyck -h` displays usage details
+* Waveform files are a space-delimited set of filenames and paths. These files can be any Obspy-readable format – e.g. SAC, miniSEED, GCF. Can also be a single multiplexed miniSEED file.
+* Station metadata can be specified as StationXML and/or Dataless SEED files containing metadata for stations to be analysed needs to be provided so station locations can be determined (and instrument response correction, if required). Only needed for local waveform files. When fetching data from servers / data centers, metadata are automatically fetched together with the waveforms.
+* Time start in the typical obspy UTCDateTime object format: yyyy-mm-ddThh:mm:ss
+* -d in seconds (optional). Default is defined in the config file.
+* Config file: path and filename. Example is given in the Obspyck installation directory Obspyck/Obspyck/example.cfg. By default uses `~/.obspyckrc` which gets created from example config if not already present.
+
 ### Problems with Installation via Anaconda
 
 Sometimes there are broken packages available in anaconda, the following combination of package versions was working at the time of writing (November 2018) for obspyck 0.5.1:
@@ -218,27 +247,6 @@ Executing transaction: done
 #
 #     $ conda deactivate
 ```
-
-## Running obspyck
-
-To run obspyck, simply activate that environment you created earlier and run `obspyck`:
-
-```bash
-$ source activate obspyck
-(obspyck) $ obspyck 
-```
-Make sure that you are ‘inside’ your Anaconda Obspy development environment.
-``` bash
-(obspyck) $ obspyck -t <starttime> [-config <config file>] [-s <station combinations>] [-d <time length of window>] [local waveform files] [local station metadata files (e.g. StationXML)] [...]
-```
-
-Notes:
-* `obspyck -h` displays usage details
-* Waveform files are a space-delimited set of filenames and paths. These files can be any Obspy-readable format – e.g. SAC, miniSEED, GCF. Can also be a single multiplexed miniSEED file.
-* Station metadata can be specified as StationXML and/or Dataless SEED files containing metadata for stations to be analysed needs to be provided so station locations can be determined (and instrument response correction, if required). Only needed for local waveform files. When fetching data from servers / data centers, metadata are automatically fetched together with the waveforms.
-* Time start in the typical obspy UTCDateTime object format: yyyy-mm-ddThh:mm:ss
-* -d in seconds (optional). Default is defined in the config file.
-* Config file: path and filename. Example is given in the Obspyck installation directory Obspyck/Obspyck/example.cfg. By default uses `~/.obspyckrc` which gets created from example config if not already present.
 
 ## Integrating with Hypoinverse (hypo2000)
 
