@@ -44,6 +44,16 @@ $ conda activate obspyck
 (obspyck)$ pip install obspyck
 ```
 
+On Windows, there is a Qt4 build available which seems to work fine, but it is not in the `main` label in `conda-forge` so it has to be installed separately:
+
+```bash
+$ conda config --add channels conda-forge
+$ conda create -n obspyck python=2.7 'obspy>=1.1.0' numpy scipy matplotlib requests
+$ conda activate obspyck
+(obspyck)$ conda install pyqt=4.11.4 qt=4.8.7 -c conda-forge/label/cf201901
+(obspyck)$ pip install obspyck
+```
+
 ---
 
 Recommended installation on Linux and OSX is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/) (only needed if you do not have an Anaconda installation already, of course). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
