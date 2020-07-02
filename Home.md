@@ -38,10 +38,11 @@ Finally the event results can be saved locally to a [QuakeML](https://quake.ethz
 **Newest version packages are not yet in conda (see [here](https://github.com/conda-forge/obspyck-feedstock/pulls?q=is%3Apr)), so recommended install is using Anaconda (for dependencies) and then pip (for obspyck):**
 
 ```bash
-$ conda config --add channels conda-forge
-$ conda create -n obspyck python=2.7 'obspy>=1.1.0' numpy scipy matplotlib requests 'pyqt<5'
+# pyproj only needed if nonlinloc coordinates have to be converted to lat/lon manually
+$ conda create -n obspyck python=2.7 obspy=1.1 pyproj obspyck
 $ conda activate obspyck
-(obspyck)$ pip install obspyck
+(obspyck)$ conda uninstall --offline --force obspyck
+(obspyck)$ pip install 'obspyck>=0.7.0'
 ```
 
 On Windows, there is a Qt4 build available which seems to work fine, but it is not in the `main` label in `conda-forge` so it has to be installed separately:
