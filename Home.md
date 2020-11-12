@@ -35,58 +35,88 @@ Finally the event results can be saved locally to a [QuakeML](https://quake.ethz
 
 ## Installation
 
-**Newest version packages are not yet in conda (see [here](https://github.com/conda-forge/obspyck-feedstock/pulls?q=is%3Apr)), so recommended install is using Anaconda (for dependencies) and then pip (for obspyck):**
-
-```bash
-# pyproj only needed if nonlinloc coordinates have to be converted to lat/lon manually
-$ conda create -n obspyck python=2.7 obspy=1.1 pyproj obspyck
-$ conda activate obspyck
-(obspyck)$ conda uninstall --offline --force obspyck
-(obspyck)$ pip install 'obspyck>=0.7.0'
-```
-
-On Windows, there is a Qt4 build available which seems to work fine, but it is not in the `main` label in `conda-forge` so it has to be installed separately:
-
-```bash
-$ conda config --add channels conda-forge
-$ conda create -n obspyck python=2.7 'obspy>=1.1.0' numpy scipy matplotlib requests
-$ conda activate obspyck
-(obspyck)$ conda install pyqt=4.11.4 qt=4.8.7 -c conda-forge/label/cf201901
-(obspyck)$ pip install obspyck
-```
-
----
+**ObsPyck has been ported to Python 3 and Qt 5 with version 0.8.0. Main functionality has been tested but some less frequently used code in subroutines might still fail after the port. Please open an issue on GitHub if you run into problems.**
 
 Recommended installation on Linux and OSX is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/) (only needed if you do not have an Anaconda installation already, of course). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
 
 ```bash
 $ conda config --add channels conda-forge
-$ conda create -n obspyck python=2.7 obspyck
-Fetching package metadata .............
-Solving package specifications: .
+# pyproj only needed if nonlinloc coordinates have to be converted to lat/lon manually
+$ conda create -n obspyck python=3 'obspyck>=0.8' pyproj
+Collecting package metadata (repodata.json): done
+Solving environment: done
 
-Package plan for installation in environment /home/megies/anaconda/envs/obspyck:
+## Package Plan ##
+
+  environment location: /home/megies/anaconda2/envs/obspyck-py3qt5
+
+  added / updated specs:
+    - flake8
+    - obspyck[version='>=0.8']
+    - pip
+    - pyproj
+    - python=3
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    matplotlib-3.3.3           |   py38h578d9bd_0           6 KB  conda-forge
+    matplotlib-base-3.3.3      |   py38h5c7f4ab_0         6.7 MB  conda-forge
+    obspyck-0.8.0              |     pyhd8ed1ab_0          82 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:         6.8 MB
 
 The following NEW packages will be INSTALLED:
 
-    asn1crypto:         0.22.0-py27_0      conda-forge
-    backports_abc:      0.5-py27_0         conda-forge
-    ca-certificates:    2017.7.27.1-0      conda-forge
+  _libgcc_mutex      conda-forge/linux-64::_libgcc_mutex-0.1-conda_forge
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-1_gnu
 [...]
-    numpy:              1.13.1-py27_0                 
-    obspy:              1.1.0-py27_1       conda-forge
-    obspyck:            0.5.0-py27_0       conda-forge
+  matplotlib         conda-forge/linux-64::matplotlib-3.3.3-py38h578d9bd_0
+  matplotlib-base    conda-forge/linux-64::matplotlib-base-3.3.3-py38h5c7f4ab_0
+  mccabe             conda-forge/noarch::mccabe-0.6.1-py_1
+  mysql-common       conda-forge/linux-64::mysql-common-8.0.21-2
+  mysql-libs         conda-forge/linux-64::mysql-libs-8.0.21-hf3661c5_2
+  ncurses            conda-forge/linux-64::ncurses-6.2-h58526e2_3
+  nspr               conda-forge/linux-64::nspr-4.29-he1b5a44_1
+  nss                conda-forge/linux-64::nss-3.58-h27285de_1
+  numpy              conda-forge/linux-64::numpy-1.19.4-py38hf0fd68c_1
+  obspy              conda-forge/linux-64::obspy-1.2.2-py38h8790de6_0
+  obspyck            conda-forge/noarch::obspyck-0.8.0-pyhd8ed1ab_0
+[...]
+  pyproj             conda-forge/linux-64::pyproj-3.0.0.post1-py38h8df5ac0_0
+  pyqt               conda-forge/linux-64::pyqt-5.12.3-py38ha8c2ead_4
+  pysocks            conda-forge/linux-64::pysocks-1.7.1-py38h924ce5b_2
+  python             conda-forge/linux-64::python-3.8.6-h852b56e_0_cpython
+  python-dateutil    conda-forge/noarch::python-dateutil-2.8.1-py_0
+  python_abi         conda-forge/linux-64::python_abi-3.8-1_cp38
+  qt                 conda-forge/linux-64::qt-5.12.9-h1f2b2cb_0
 [...]
 
-Proceed ([y]/n)? y
 
+Proceed ([y]/n)? 
+
+
+Downloading and Extracting Packages
+matplotlib-base-3.3. | 6.7 MB    | ##################################################################################################################################### | 100% 
+matplotlib-3.3.3     | 6 KB      | ##################################################################################################################################### | 100% 
+obspyck-0.8.0        | 82 KB     | ##################################################################################################################################### | 100% 
+Preparing transaction: done
+Verifying transaction: done
+Executing transaction: done
 #
-# To activate this environment, use:
-# > source activate obspyck
+# To activate this environment, use
 #
-# To deactivate an active environment, use:
-# > source deactivate
+#     $ conda activate obspyck-py3qt5
 #
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+(base) $ conda activate obspyck-py3qt5
+(obspyck-py3qt5) $ obspyck -h
+
 ```
 
 Alternatively, releases are also available on [pypi](https://pypi.python.org/pypi/obspyck) and can be installed using `pip`.
@@ -97,7 +127,11 @@ To run obspyck, simply activate that environment you created earlier and run `ob
 
 ```bash
 $ conda activate obspyck
-(obspyck) $ obspyck 
+(obspyck) $ obspyck -h
+Usage: 
+ obspyck -t 2010-08-01T12:00:00 -d 30 [local waveform or station metadata files]
+
+[...]
 ```
 
 An example with US Transportable Array stations and the 2011 Oklahoma M 5.7 earthquake can be run like this (assuming a recent ObsPy installation which sets up the `~/.obspyckrc` file with the `EXAMPLE` station combination, see [here](https://github.com/megies/obspyck/blob/546938e472104ad9fda0e245504e56d62ac0e3ab/obspyck/example.cfg#L71) and [here](https://github.com/megies/obspyck/blob/546938e472104ad9fda0e245504e56d62ac0e3ab/obspyck/example.cfg#L114)):
