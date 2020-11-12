@@ -37,7 +37,7 @@ Finally the event results can be saved locally to a [QuakeML](https://quake.ethz
 
 **ObsPyck has been ported to Python 3 and Qt 5 with version 0.8.0. Main functionality has been tested but some less frequently used code in subroutines might still fail after the port. Please open an issue on GitHub if you run into problems.**
 
-Recommended installation on Linux and OSX is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/) (only needed if you do not have an Anaconda installation already, of course). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
+Recommended installation is via Anaconda. [Install Anaconda first, following their instructions](https://docs.anaconda.com/anaconda/install/) (only needed if you do not have an Anaconda installation already, of course). Then add the `conda-forge` channel and install obspyck. Using a dedicated environment specifically for obspy is strongly recommended:
 
 ```bash
 $ conda config --add channels conda-forge
